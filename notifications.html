@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications - ForexTrade</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .notification-page {
+        padding: 40px 24px;
+        max-width: 800px;
+        margin: 0 auto;
+      }
+      .notification-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--secondary-bg);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+      }
+      .notification-header h1 {
+        font-size: 24px;
+        color: var(--primary-text);
+      }
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--secondary-text);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .back-link:hover {
+        color: var(--primary-text);
+      }
+      .notification-item {
+        background-color: var(--secondary-bg);
+        padding: 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .notification-icon {
+        font-size: 20px;
+        color: var(--accent-color);
+      }
+      .notification-content p {
+        margin: 0;
+        color: var(--primary-text);
+      }
+      .notification-content .timestamp {
+        font-size: 12px;
+        color: var(--secondary-text);
+        margin-top: 4px;
+      }
+      .no-notifications {
+        text-align: center;
+        padding: 40px;
+        color: var(--secondary-text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="notification-page">
+      <div class="notification-header">
+        <h1>Notifications</h1>
+        <a href="index.html" class="back-link"
+          ><i class="fas fa-arrow-left"></i> Back to Dashboard</a
+        >
+      </div>
+
+      <div id="notificationList">
+        <!-- Notifications will be loaded here by JavaScript -->
+        <div class="no-notifications">
+          <p>You have no new notifications.</p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Simple script to clear notifications when visiting the page
+      document.addEventListener("DOMContentLoaded", () => {
+        const notificationList = document.getElementById("notificationList");
+        const notifications =
+          JSON.parse(localStorage.getItem("userNotifications")) || [];
+
+        if (notifications.length > 0) {
+          notificationList.innerHTML = ""; // Clear the 'no notifications' message
+          notifications.reverse().forEach((note) => {
+            // Show newest first
+            const item = document.createElement("div");
+            item.className = "notification-item";
+            item.innerHTML = `
+                        <div class="notification-icon"><i class="fas fa-info-circle"></i></div>
+                        <div class="notification-content">
+                            <p>${note.message}</p>
+                            <div class="timestamp">${new Date(
+                              note.date
+                            ).toLocaleString()}</div>
+                        </div>
+                    `;
+            notificationList.appendChild(item);
+          });
+
+          // Clear the notification count after viewing
+          localStorage.setItem("notificationCount", "0");
+        }
+      });
+    </script>
+  </body>
+</html>

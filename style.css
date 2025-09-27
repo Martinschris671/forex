@@ -1,0 +1,705 @@
+/* Part 1: Global Styles & Structure */
+:root {
+  --primary-bg: #121212;
+  --secondary-bg: #1e1e1e;
+  --primary-text: #eaecef;
+  --secondary-text: #848e9c;
+  --accent-color: #f0b90b;
+  --positive-change: #0ecb81;
+  --negative-change: #f6465d;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--primary-text);
+  font-size: 14px;
+}
+
+a {
+  color: var(--primary-text);
+  text-decoration: none;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-container {
+  display: flex;
+  flex-grow: 1;
+}
+
+/* Part 2: Header */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 64px;
+  background-color: var(--primary-bg);
+  border-bottom: 1px solid var(--secondary-bg);
+  flex-shrink: 0;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--accent-color);
+  margin-right: 32px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+}
+
+.main-nav a {
+  margin: 0 16px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.header-right i {
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.btn-deposit {
+  background-color: var(--accent-color);
+  color: #121212;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: filter 0.2s;
+}
+
+.mobile-menu-icon {
+  display: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger-svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--primary-text);
+  pointer-events: none;
+}
+
+.hamburger-svg .line {
+  transform-origin: center;
+}
+
+.hamburger-svg .top {
+  transform: translateY(-5px) translateX(7px);
+  transition: transform 0.3s cubic-bezier(0.5, 0.85, 0.25, 1.1);
+}
+
+.hamburger-svg .middle {
+  transition: transform 0.3s cubic-bezier(0.5, 0.85, 0.25, 1.8);
+}
+
+.hamburger-svg .bottom {
+  transform: translateY(5px);
+  transition: transform 0.3s cubic-bezier(0.5, 0.85, 0.25, 1.1);
+}
+
+.mobile-menu-icon[aria-pressed="true"] .hamburger-svg .top {
+  transform: translate(0, 0) rotate(315deg);
+}
+.mobile-menu-icon[aria-pressed="true"] .hamburger-svg .middle {
+  transform: rotate(45deg);
+}
+.mobile-menu-icon[aria-pressed="true"] .hamburger-svg .bottom {
+  transform: rotate(135deg);
+}
+
+/* --- Start of Notification Badge Styles --- */
+.notification-icon {
+  position: relative;
+  color: var(--primary-text);
+}
+.notification-badge {
+  position: absolute;
+  top: -5px;
+  right: -8px;
+  background-color: var(--negative-change);
+  color: white;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  border: 2px solid var(--primary-bg);
+}
+/* --- End of Notification Badge Styles --- */
+
+/* Part 3: Left Sidebar */
+.sidebar {
+  width: 250px;
+  background-color: var(--primary-bg);
+  padding: 24px 8px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--secondary-bg);
+  z-index: 999;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-nav a {
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  color: var(--secondary-text);
+  font-weight: 500;
+}
+
+.sidebar-nav a.active {
+  background-color: var(--secondary-bg);
+  color: var(--primary-text);
+}
+
+.sidebar-nav a:hover {
+  background-color: var(--secondary-bg);
+}
+
+/* --- Start of NEW Sidebar Dropdown Styles --- */
+.sidebar-item {
+  position: relative;
+  width: 100%;
+}
+.sidebar-dropdown-toggle i:last-child {
+  margin-left: auto;
+  font-size: 12px;
+  transition: transform 0.2s ease;
+}
+.sidebar-item.open > .sidebar-dropdown-toggle {
+  background-color: var(--secondary-bg);
+  color: var(--primary-text);
+}
+.sidebar-item.open > .sidebar-dropdown-toggle i:last-child {
+  transform: rotate(90deg);
+}
+.sidebar-dropdown-menu {
+  display: none; /* Hidden by default */
+  padding-left: 20px;
+  background-color: #161616;
+  border-radius: 4px;
+  margin-top: -4px;
+  overflow: hidden;
+}
+.sidebar-dropdown-menu a {
+  padding-left: 28px;
+}
+/* This is a simple show/hide, JS will handle it */
+.sidebar-item.open .sidebar-dropdown-menu {
+  display: block;
+}
+/* --- End of NEW Sidebar Dropdown Styles --- */
+
+/* Part 4: Main Content */
+.content {
+  flex-grow: 1;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.user-balance-panel,
+.markets-panel {
+  background-color: var(--secondary-bg);
+  padding: 24px;
+  border-radius: 8px;
+}
+
+.panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.user-avatar {
+  width: 50px;
+  height: 50px;
+  background-color: #333;
+  border-radius: 50%;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+#userAvatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.username {
+  font-weight: 600;
+  font-size: 16px;
+}
+.user-id-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.user-id-label,
+.user-id-value {
+  color: var(--secondary-text);
+}
+
+.user-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-left: 32px;
+  align-items: flex-start;
+  flex-grow: 1;
+}
+
+.rank-heading {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--secondary-text);
+  margin-bottom: 4px;
+  margin-top: 8px;
+}
+
+.rank-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--primary-text);
+}
+
+.rank-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.levelup-info-container {
+  margin-top: 16px;
+  width: 100%;
+  max-width: 300px;
+}
+
+.levelup-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rank-progress-bar-background {
+  width: 100%;
+  height: 4px;
+  background-color: #333;
+  border-radius: 2px;
+  margin-top: 8px;
+}
+
+.rank-progress-bar-foreground {
+  height: 100%;
+  width: 0%;
+  background-color: var(--accent-color);
+  border-radius: 2px;
+  transition: width 0.5s ease-in-out;
+}
+
+.actions-group {
+  display: flex;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.actions-group button {
+  background-color: #333;
+  color: var(--primary-text);
+  border: 1px solid #444;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: filter 0.2s;
+}
+
+.btn-deposit:hover,
+.actions-group button:hover,
+.trade-link:hover {
+  filter: brightness(1.2);
+}
+
+.balance-details {
+  margin-bottom: 16px;
+}
+
+.balance-title {
+  color: var(--secondary-text);
+}
+.balance-amount {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.currency {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+.balance-subtext {
+  color: var(--secondary-text);
+}
+.pnl-text {
+  margin-top: 16px;
+  color: var(--secondary-text);
+}
+.pnl-value {
+  color: var(--primary-text);
+}
+
+.markets-panel {
+  margin-bottom: 24px; /* Space for the new footer widget */
+}
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.panel-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+.discover {
+  font-size: 18px;
+  color: var(--secondary-text);
+  margin-left: 8px;
+  font-weight: 500;
+}
+.more-link {
+  color: var(--secondary-text);
+}
+.market-tabs {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid #333;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.market-tabs::-webkit-scrollbar {
+  display: none;
+}
+.market-tabs a {
+  padding-bottom: 12px;
+  position: relative;
+  color: var(--secondary-text);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.market-tabs a.active {
+  color: var(--accent-color);
+}
+.market-tabs a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--accent-color);
+}
+.market-table-wrapper {
+  overflow-x: auto;
+}
+.market-table-container {
+  min-width: 600px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  text-align: left;
+  padding: 12px 8px;
+  white-space: nowrap;
+}
+th {
+  color: var(--secondary-text);
+  font-weight: 500;
+  font-size: 12px;
+}
+td {
+  font-weight: 500;
+}
+.positive {
+  color: var(--positive-change);
+}
+.negative {
+  color: var(--negative-change);
+}
+.trade-link {
+  background-color: var(--accent-color);
+  color: #121212;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-block;
+  transition: filter 0.2s;
+}
+
+/* --- Start of NEW Footer Widget Styles --- */
+.footer-widget {
+  background-color: var(--secondary-bg);
+  padding: 16px;
+  border-radius: 8px;
+  color: var(--secondary-text);
+}
+.footer-widget h4 {
+  color: var(--primary-text);
+  margin-bottom: 8px;
+}
+.footer-widget p {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.footer-widget a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+/* --- End of NEW Footer Widget Styles --- */
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .sidebar {
+    width: 200px;
+  }
+  .main-nav a {
+    margin: 0 10px;
+  }
+}
+
+@media (max-width: 992px) {
+  /* --- Start of FIXED Mobile Header Styles --- */
+  .main-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  .main-container {
+    padding-top: 64px; /* Push content below fixed header */
+    flex-direction: column;
+  }
+  .sidebar {
+    position: fixed;
+    left: -100%; /* Hidden by default */
+    top: 64px;
+    height: calc(100vh - 64px);
+    width: 250px;
+    transition: left 0.3s ease;
+    border-right: 1px solid var(--secondary-bg);
+  }
+  .sidebar.active {
+    left: 0; /* Shown when toggled */
+  }
+  /* --- End of FIXED Mobile Header Styles --- */
+
+  .sidebar-nav {
+    flex-direction: column;
+  }
+  .main-nav {
+    display: none;
+  }
+  .header-right {
+    display: flex; /* Ensure it is visible for mobile */
+  }
+  .header-right .btn-deposit,
+  .header-right .fa-search {
+    display: none; /* Hide some items on smaller mobile */
+  }
+  .mobile-menu-icon {
+    display: block;
+  }
+  .user-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .user-stats {
+    margin-left: 0;
+    margin-top: 16px;
+  }
+  .panel-top {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .balance-amount {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .market-table-container {
+    min-width: 100%;
+  }
+  table thead {
+    display: none;
+  }
+  table tbody,
+  table tr,
+  table td {
+    display: block;
+    width: 100%;
+  }
+  table tr {
+    background-color: #2a2a2a;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    padding: 16px;
+  }
+  table td {
+    text-align: right;
+    position: relative;
+    padding: 8px;
+    border-bottom: 1px solid #333;
+  }
+  table tr td:last-child {
+    border-bottom: none;
+  }
+  table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 8px;
+    color: var(--secondary-text);
+    font-weight: 500;
+  }
+  .trade-link {
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;
+  }
+  .content {
+    padding: 16px;
+  }
+  .panel-header h2 {
+    font-size: 18px;
+  }
+}
+.balance-details {
+  margin-bottom: 16px;
+}
+
+.balance-title {
+  color: var(--secondary-text);
+}
+.balance-amount {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.currency {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--secondary-text);
+}
+.balance-subtext {
+  color: var(--secondary-text);
+}
+/* The pnl-text class is no longer used but is left to avoid breaking changes if referenced elsewhere */
+.pnl-text {
+  margin-top: 16px;
+  color: var(--secondary-text);
+}
+.pnl-value {
+  color: var(--primary-text);
+}
+
+/* --- START of NEW Dashboard Stats Grid Styles --- */
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #333;
+}
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+.stat-label {
+  font-size: 14px;
+  color: var(--secondary-text);
+  margin-bottom: 8px;
+}
+.stat-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-text);
+}
+/* --- END of NEW Dashboard Stats Grid Styles --- */
+
+/* All subsequent CSS remains unchanged */
+/* ... */
+@media (min-width: 993px) {
+  .sidebar {
+    position: fixed;
+    top: 64px; /* Height of your header */
+    left: 0;
+    height: calc(100vh - 64px); /* Full screen height minus the header */
+  }
+
+  .main-container {
+    /* This pushes the main content to the right to make space for the fixed sidebar */
+    margin-left: 250px; /* This MUST match the width of your sidebar */
+  }
+}

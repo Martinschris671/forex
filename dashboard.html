@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trading Terminal</title>
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome for Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <!-- TradingView Charting Library -->
+    <script
+      type="text/javascript"
+      src="https://s3.tradingview.com/tv.js"
+    ></script>
+  </head>
+  <body>
+    <div id="app-container">
+      <!-- =============================================================== -->
+      <!-- ==                        MAIN HEADER                        == -->
+      <!-- =============================================================== -->
+      <header id="main-header">
+        <div class="header-left">
+          <i class="fa-solid fa-bars mobile-menu-toggle"></i>
+          <img
+            src="https://assets.exness.com/static/images/exness_logo_white.svg"
+            alt="Exness Logo"
+            class="logo"
+          />
+          <nav class="asset-nav">
+            <a href="#" class="active">BTC</a>
+            <a href="#">ETH</a>
+            <a href="#" class="add-asset">+</a>
+          </nav>
+        </div>
+        <div class="header-right">
+          <div class="account-dropdown">
+            <span class="account-type">Real | Standard</span>
+            <span class="account-balance"
+              >0.00 USD <i class="fa-solid fa-chevron-down"></i
+            ></span>
+          </div>
+          <div class="header-icons">
+            <button><i class="fa-regular fa-clock"></i></button>
+            <button><i class="fa-solid fa-cog"></i></button>
+            <button><i class="fa-solid fa-grip"></i></button>
+            <button><i class="fa-regular fa-user"></i></button>
+          </div>
+          <button class="btn-deposit">Deposit</button>
+        </div>
+      </header>
+
+      <!-- =============================================================== -->
+      <!-- ==                       MAIN CONTENT AREA                     == -->
+      <!-- =============================================================== -->
+      <main id="main-content">
+        <!-- ======================= LEFT SIDEBAR ====================== -->
+        <aside id="left-sidebar">
+          <div class="sidebar-header">
+            <h3>INSTRUMENTS</h3>
+            <button class="close-sidebar-btn">&times;</button>
+          </div>
+          <div class="search-container">
+            <i class="fa-solid fa-search"></i>
+            <input type="text" placeholder="Search" />
+          </div>
+          <div class="favorites-filter">
+            <span>Favorites</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <ul class="instrument-list">
+            <!-- Instrument items will be dynamically added here -->
+          </ul>
+        </aside>
+
+        <!-- ======================= CENTER PANEL ====================== -->
+        <section id="center-panel">
+          <div class="chart-tabs">
+            <a href="#" class="active">Bitcoin vs US Dollar</a>
+            <a href="#">Gold vs US Dollar</a>
+            <a href="#">+</a>
+          </div>
+          <div class="chart-toolbar">
+            <div class="toolbar-left">
+              <button>1m <i class="fa-solid fa-chevron-down"></i></button>
+              <button>
+                <i class="fa-solid fa-chart-simple"></i>
+                <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <button><i class="fa-solid fa-chart-line"></i> Indicators</button>
+            </div>
+            <div class="toolbar-right">
+              <button><i class="fa-regular fa-eye"></i></button>
+              <button><i class="fa-solid fa-camera"></i></button>
+              <button class="btn-save">Save</button>
+            </div>
+          </div>
+          <div id="chart-container">
+            <!-- TradingView Chart will be injected here -->
+          </div>
+          <div class="positions-panel">
+            <div class="positions-tabs">
+              <a href="#" class="active">Open</a>
+              <a href="#">Pending</a>
+              <a href="#">Closed</a>
+            </div>
+            <div class="positions-content">
+              <div class="no-positions">
+                <i class="fa-solid fa-briefcase"></i>
+                <p>No open positions</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================= RIGHT SIDEBAR ===================== -->
+        <aside id="right-sidebar">
+          <div class="order-form-header">
+            <span>Regular form</span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="order-tabs">
+            <a href="#" class="active">Market</a>
+            <a href="#">Pending</a>
+          </div>
+          <div class="order-buttons">
+            <button class="btn-sell">
+              <span>Sell</span>
+              <small>115,649.55</small>
+            </button>
+            <button class="btn-buy">
+              <span>Buy</span>
+              <small>115,664.95</small>
+            </button>
+          </div>
+          <div class="spread">18.00 USD</div>
+          <div class="form-group">
+            <label>Volume</label>
+            <div class="input-stepper">
+              <button>-</button>
+              <input type="text" value="0.01" />
+              <button>+</button>
+            </div>
+            <span>Lots</span>
+          </div>
+          <div class="form-group-collapsible">
+            <div class="form-header">
+              <label>Take Profit</label>
+              <input type="checkbox" class="toggle-switch" />
+            </div>
+            <input type="text" placeholder="Not set" disabled />
+          </div>
+          <div class="form-group-collapsible">
+            <div class="form-header">
+              <label>Stop Loss</label>
+              <input type="checkbox" class="toggle-switch" />
+            </div>
+            <input type="text" placeholder="Not set" disabled />
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="app.js"></script>
+  </body>
+</html>

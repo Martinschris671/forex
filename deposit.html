@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deposit - ForexTrade</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Main Stylesheet for Header -->
+    <link rel="stylesheet" href="deposit.css" />
+    <!-- Page-Specific Styles -->
+  </head>
+  <body>
+    <div id="root">
+      <!-- Re-using the exact same header for consistency -->
+      <header class="main-header">
+        <div class="header-left">
+          <div class="logo">FOREXTRADE</div>
+          <nav class="main-nav">
+            <a href="index.html">Dashboard</a>
+            <a href="#">Markets</a>
+            <a href="trade.html">Trade</a>
+            <a href="#">Analytics</a>
+            <a href="#">Education</a>
+            <a href="#">Tools</a>
+          </nav>
+        </div>
+        <div class="header-right">
+          <i class="fas fa-search"></i>
+          <a href="deposit.html" class="btn-deposit active"
+            ><i class="fas fa-download"></i> Fund Account</a
+          >
+          <i class="fas fa-user-circle"></i>
+          <a
+            href="notification.html"
+            id="notificationLink"
+            class="notification-icon"
+          >
+            <i class="fas fa-bell"></i>
+            <span
+              id="notificationBadge"
+              class="notification-badge"
+              style="display: none"
+              >0</span
+            >
+          </a>
+        </div>
+        <div class="mobile-menu-icon" aria-pressed="false">
+          <svg
+            class="hamburger-svg"
+            viewBox="0 0 16 16"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect class="line top" y="7" width="9" height="2" rx="1"></rect>
+            <rect class="line middle" y="7" width="16" height="2" rx="1"></rect>
+            <rect class="line bottom" y="7" width="16" height="2" rx="1"></rect>
+          </svg>
+        </div>
+      </header>
+
+      <!-- Main Deposit Interface -->
+      <main class="deposit-container">
+        <div class="deposit-panel">
+          <h2 class="panel-title">Deposit Crypto</h2>
+
+          <div class="selection-group">
+            <label for="asset-select">Select Asset</label>
+            <select id="asset-select">
+              <!-- Options will be populated by JS -->
+            </select>
+          </div>
+
+          <div class="selection-group">
+            <label for="network-select">Choose Network</label>
+            <div id="network-select" class="network-options">
+              <!-- Network buttons will be populated by JS -->
+            </div>
+          </div>
+
+          <div class="deposit-info-container">
+            <div class="qr-code-section">
+              <div id="qrCodeContainer" class="qr-code-placeholder">
+                <!-- QR Code will be generated here -->
+              </div>
+            </div>
+            <div class="address-section">
+              <div class="address-group">
+                <label id="address-label">Deposit Address</label>
+                <div class="address-box">
+                  <span id="depositAddress"
+                    >Select an asset and network to see address</span
+                  >
+                  <button id="copyAddressBtn" title="Copy Address">
+                    <i class="far fa-copy"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="deposit-notes">
+                <ul>
+                  <li>
+                    Send only <strong id="assetNameNote">--</strong> to this
+                    address.
+                  </li>
+                  <li>
+                    Ensure the network is
+                    <strong id="networkNameNote">--</strong>.
+                  </li>
+                  <li>
+                    Minimum deposit: <strong id="minDepositNote">--</strong>.
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="deposit-simulation">
+            <input
+              type="number"
+              id="depositAmountInput"
+              placeholder="Enter amount to simulate"
+            />
+            <button id="simulateDepositBtn">Listen for Incoming Deposit</button>
+            <div id="simulationStatus" class="simulation-status"></div>
+          </div>
+        </div>
+
+        <div class="history-panel">
+          <h2 class="panel-title">Recent Deposits</h2>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Network</th>
+                  <th>Amount</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="depositHistoryTable">
+                <!-- History will be populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- QR Code Generation Library -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator/qrcode.js"></script>
+    <!-- Custom JS for this page -->
+    <script src="deposit.js"></script>
+  </body>
+</html>
